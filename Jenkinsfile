@@ -15,7 +15,7 @@ pipeline {
             steps {
                 dir('ECommerce_POM_Pattern/ECommerce_POM_Pattern') {
                     bat 'npm ci'
-                    bat 'npx playwright install chromium'
+                    bat 'npx playwright install chromium firefox webkit'
                     bat 'npx playwright test'
                 }
             }
@@ -25,7 +25,7 @@ pipeline {
             steps {
                 dir('OHRM_PomSimpleDesign') {
                     bat 'npm ci'
-                    bat 'npx playwright install chromium'
+                    bat 'npx playwright install chromium firefox webkit '
                     bat 'npx playwright test'
                 }
             }
@@ -35,7 +35,7 @@ pipeline {
             steps {
                 dir('SauceDemko_PracticePOM') {
                     bat 'npm ci'
-                    bat 'npx playwright install chromium'
+                    bat 'npx playwright install chromium firefox webkit'
                     bat 'npx playwright test'
                 }
             }
