@@ -3,11 +3,6 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'GitHub repository connected successfully'
-            }
-        }
 
         stage('Check Node') {
             steps {
@@ -16,16 +11,40 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('ECommerce POM Tests') {
             steps {
-                bat 'npm ci'
+                dir('ECommerce_POM_Pattern/ECommerce_POM_Pattern') {
+                    bat 'npm ci'
+                    bat 'npx playwright install chromium'
+                    bat 'npx playwright test'
+                }
             }
         }
 
-        stage('Run Playwright Tests') {
+        stage('OrangeHRM POM Tests') {
             steps {
-                bat 'npx playwright test'
+                dir('OHRM_PomSimpleDesign') {
+                    bat 'npm ci'
+                    bat 'npx playwright install chromium'
+                    bat 'npx playwright test'
+                }
             }
+        }
+
+        stage('SauceDemo POM Tests') {
+            steps {
+                dir('SauceDemko_PracticePOM') {
+                    bat 'npm ci'
+                    bat 'npx playwright install chromium'
+                    bat 'npx playwright test'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Jenkins Playwright pipeline execution completed.'
         }
     }
 }
