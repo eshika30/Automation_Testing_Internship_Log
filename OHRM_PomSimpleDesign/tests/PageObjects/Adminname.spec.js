@@ -12,8 +12,10 @@ export class Adminname extends BaseClass{
       this.searchButton = this.page.locator("xpath=//button[@class='oxd-button oxd-button--medium oxd-button--secondary orangehrm-left-space']")
       
 
-      this.userrow = this.page.locator("xpath=//div[text()='Eshika_Pmis']/parent::div/parent::div/parent::div ")
-      this.userCheckbox = this.page.locator("xpath=//div[text()='Eshika_Pmis']/parent::div/parent::div/parent::div//label")
+      this.userrow = this.page.getByRole('row')
+    .filter({ hasText: 'Eshika_Pmis' });
+
+    this.userCheckbox = this.userrow.locator('label').first();  
       this.deleteButton = this.page.locator("xpath=//button[@class='oxd-button oxd-button--medium oxd-button--label-danger orangehrm-horizontal-margin']")
       
       // this.deleteButton = this.page.locator("xpath=//div[text()='Eshika_Pmis']/parent::div/parent:: div/parent::div//i[@class='oxd-icon bi-trash']/parent::button")

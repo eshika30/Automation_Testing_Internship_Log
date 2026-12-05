@@ -22,10 +22,10 @@ export class AdminnameAction extends Adminname {
         // Call .click() on the renamed locator property
         await this.searchButton.click();
     }
-    async selectuser() {
+   async selectuser() {
+    await this.userrow.waitFor({ state: 'visible' });
     await this.userCheckbox.click();
 }
-
     async clickdeletebutton() {
     await this.deleteButton.click();
 }
